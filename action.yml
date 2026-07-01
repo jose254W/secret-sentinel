@@ -1,0 +1,30 @@
+name: 'Secret Sentinel'
+description: 'Scan pull requests for leaked API keys, tokens, and credentials before they merge.'
+author: 'secret-sentinel'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  path:
+    description: 'Path to scan'
+    required: false
+    default: '.'
+  fail-on-high:
+    description: 'Fail the check if high-severity secrets are found'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'Token used to post PR comments (defaults to GITHUB_TOKEN)'
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run secret-sentinel
+      shell: bash
+      run: node ${{ github.action_path }}/bin/github-action.js "${{ inputs.path }}"
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        SENTINEL_FAIL_ON_HIGH: ${{ inputs.fail-on-high }}

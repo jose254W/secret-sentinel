@@ -1,0 +1,20 @@
+name: Secret Sentinel
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: YOUR_USERNAME/secret-sentinel@v1
+        with:
+          path: '.'
+          fail-on-high: 'true'

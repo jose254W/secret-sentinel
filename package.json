@@ -1,0 +1,32 @@
+{
+  "name": "secret-sentinel",
+  "version": "1.1.0",
+  "description": "Catch API keys and secrets before they hit your git history. Fast, zero-dependency pre-commit scanner.",
+  "main": "lib/scanner.js",
+  "bin": {
+    "secret-sentinel": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/scanner.test.js"
+  },
+  "keywords": [
+    "secrets",
+    "security",
+    "git-hook",
+    "pre-commit",
+    "api-key",
+    "credentials",
+    "devsecops"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14"
+  }
+}
