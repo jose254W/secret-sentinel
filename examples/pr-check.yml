@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: YOUR_USERNAME/secret-sentinel@v1
+      - uses: jose254W/secret-sentinel@v1
         with:
           path: '.'
           fail-on-high: 'true'
